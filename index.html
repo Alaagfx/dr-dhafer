@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex"><meta name="theme-color" content="#1A1E54">
+<title>د. ظافر الشهري | استشاري جراحات السمنة والمناظير</title>
+<meta name="description" content="د. ظافر الشهري، استشاري جراحات السمنة والمناظير في خميس مشيط وأبها وجيزان. اعرف وش يصير في العملية وبعدها، واحجز موعدك على واتساب.">
+<link rel="preload" href="assets/fonts/Alexandria.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="assets/logo.png"><link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="top"></div>
+<main>
+<section class="hero">
+  <canvas id="organ" aria-hidden="true"></canvas>
+  <img class="doc" src="assets/doctor.webp" width="863" height="1140" alt="د. ظافر الشهري" fetchpriority="high">
+  <div class="say">
+    <h1><span class="ln"><span>شيل</span> <span class="slim a">الخوف</span></span> <span class="ln"><span>قبل</span> <span class="slim b">الوزن</span></span></h1>
+    <p>د. ظافر الشهري، استشاري جراحات السمنة والمناظير. اسأله قبل ما تقرر.</p>
+    <form class="dock" id="dock">
+      <label>المدينة<select name="city" id="city"></select></label>
+      <label>الموضوع<select name="topic"><option>عملية سمنة</option><option>متابعة بعد العملية</option><option>القولون والمستقيم</option><option>جراحة عامة</option><option>استفسار آخر</option></select></label>
+      <button class="btn mint"><svg class="ic" aria-hidden="true"><use href="assets/icons.svg#whatsapp-logo"/></svg>احجز على واتساب</button>
+    </form>
+    <div class="proof">
+      <p><svg class="ic" aria-hidden="true"><use href="assets/icons.svg#certificate"/></svg><span><b>شهادة التميز</b> في جراحات السمنة<br><bdi>Surgeon of Excellence, SRC</bdi></span></p>
+      <a href="tel:0596866000"><svg class="ic" aria-hidden="true"><use href="assets/icons.svg#phone"/></svg><span><b dir="ltr">0596866000</b><br>اتصل بالعيادة</span></a>
+    </div>
+  </div>
+</section>
+
+<section class="ops" id="ops">
+  <div class="ops-t">
+    <h2>وش يصير داخل العملية؟</h2>
+    <p>عمليتان تُجريان من ثقوب صغيرة في جدار البطن. اختر وحدة وتابع المجسم.</p>
+    <div class="tabs" role="tablist" aria-label="نوع العملية"><button role="tab" id="t-sleeve" data-op="sleeve" aria-controls="oppanel">تكميم المعدة</button><button role="tab" id="t-bypass" data-op="bypass" aria-controls="oppanel">تحويل المسار</button></div>
+    <ol class="opsteps" id="opsteps"></ol>
+    <a class="more" id="opmore"></a>
+  </div>
+  <figure class="opfig" id="oppanel" role="tabpanel">
+    <canvas id="opcv" role="img" aria-label="مجسم توضيحي للمعدة"></canvas>
+    <figcaption>مجسم توضيحي مبسط. الدكتور يحدد العملية المناسبة بعد تقييم حالتك.</figcaption>
+  </figure>
+</section>
+
+<section class="steps" id="steps">
+  <div class="pin">
+    <canvas id="lines2" aria-hidden="true"></canvas>
+    <h2>كل مرحلة أخف من اللي قبلها</h2>
+    <ol id="stepl"></ol>
+    <div class="ticks" id="ticks" aria-hidden="true"></div>
+  </div>
+</section>
+
+<section class="doctor" id="doctor">
+  <img src="assets/portrait.webp" width="919" height="1029" loading="lazy" alt="صورة د. ظافر الشهري">
+  <div>
+    <h2>د. ظافر الشهري</h2>
+    <p class="lead">«أقول للمريض بشكل واضح: عمليات السمنة تساهم في نزول الوزن، ولكن لا تحسّن العادات الغذائية.»</p>
+    <dl>
+      <div><dt>السمنة والمناظير</dt><dd>تكميم المعدة وتحويل المسار، والمتابعة بعد العملية.</dd></div>
+      <div><dt>أورام القولون والمستقيم</dt><dd>تقييم أعراض القولون، وجراحة أورام القولون والمستقيم.</dd></div>
+      <div><dt>الجراحة العامة</dt><dd>المناظير المتقدمة، ومنها المرارة والناسور العصعصي.</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="reads" id="reads">
+  <div class="head"><h2>اقرأ قبل ما تقرر</h2><a class="more" href="articles.html">كل المقالات <svg class="ic" aria-hidden="true"><use href="assets/icons.svg#arrow-left"/></svg></a></div>
+  <div id="readlist"></div>
+</section>
+
+<section class="voices" id="reviews">
+  <div class="vside">
+    <h2>كلام المرضى</h2>
+    <div id="score"></div>
+    <p>كل تقييم يكتبه صاحبه، والعيادة تراجعه قبل ما يظهر.</p>
+    <a class="btn navy" href="reviews.html#write"><svg class="ic" aria-hidden="true"><use href="assets/icons.svg#star-f"/></svg>قيّم تجربتك</a>
+    <div class="vlinks"><a class="more" href="reviews.html">كل التقييمات <svg class="ic" aria-hidden="true"><use href="assets/icons.svg#arrow-left"/></svg></a><button id="vpause" aria-pressed="false"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.4v14H7zM13.6 5H17v14h-3.4z"/></svg><span>أوقف الحركة</span></button></div>
+  </div>
+  <div class="wall" id="wall"></div>
+</section>
+
+<section class="clinics" id="clinics"><h2>أقرب عيادة لك</h2><div id="cities"></div></section>
+</main>
+<div id="foot"></div>
+<script src="content.js"></script><script src="store.js"></script><script src="shared.js"></script><script src="organ.js"></script><script src="reviews.js"></script><script src="home.js"></script>
+</body></html>

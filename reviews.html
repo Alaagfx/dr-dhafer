@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex"><meta name="theme-color" content="#1A1E54">
+<title>تقييمات المرضى | د. ظافر الشهري</title><link rel="icon" href="assets/logo.png"><link rel="stylesheet" href="style.css"></head>
+<body><div id="top"></div>
+<main class="rv">
+<div class="bar"><div><h1>كلام المرضى</h1><p>تجارب كتبها أصحابها، وتظهر هنا بعد مراجعة العيادة.</p></div><div id="score"></div></div>
+<div class="rvc">
+  <section class="rvl"><div class="rvt"><div class="chips" id="sort"><button data-s="top">ترتيب العيادة</button><button data-s="new">الأحدث</button><button data-s="high">الأعلى تقييمًا</button></div></div><div id="list" aria-live="polite"></div></section>
+  <aside id="write"><form class="panel" id="revform" novalidate></form></aside>
+</div>
+</main><div id="foot"></div>
+<script src="content.js"></script><script src="store.js"></script><script src="shared.js"></script><script src="reviews.js"></script>
+<script>
+const MINE = "dz-mine", mine = () => { try { return JSON.parse(localStorage.getItem(MINE) || "[]"); } catch { return []; } };
+let sort = "top";
+function draw() {
+  $("#score").innerHTML = scoreHtml(); const ids = mine(), ok = Store.shown("reviews"), wait = Store.read().reviews.filter((r) => r.status === "pending" && ids.includes(r.id));
+  if (sort === "new") ok.sort((a, b) => (b.at || 0) - (a.at || 0)); if (sort === "high") ok.sort((a, b) => (b.stars || 0) - (a.stars || 0));
+  $$("#sort button").forEach((b) => b.setAttribute("aria-pressed", b.dataset.s === sort));
+  $("#list").innerHTML = [...wait, ...ok].map((r) => `<article class="rc ${r.status === "pending" ? "wait" : ""}">${r.status === "pending" ? `<span class="tag">تقييمك ينتظر موافقة العيادة، ويظهر لك أنت فقط</span>` : ""}${r.stars ? stars(r.stars) : ""}<p>${esc(r.text)}</p><footer><b>${esc(who(r))}</b>${r.at ? `<time>${day(r.at)}</time>` : ""}</footer>${r.reply ? `<p class="reply"><b>رد العيادة:</b> ${esc(r.reply)}</p>` : ""}</article>`).join("") || `<p>ما فيه تقييمات منشورة الآن. كن أول من يكتب.</p>`;
+}
+function form() {
+  const f = $("#revform");
+  f.innerHTML = `<h2>قيّم تجربتك</h2>${rateField()}<label>الاسم<input name="name" maxlength="40" autocomplete="name"></label><label>المدينة، اختياري<input name="city" maxlength="30"></label><label>تجربتك<textarea name="text" rows="5" maxlength="600"></textarea></label><p class="err" role="alert"></p><button class="btn navy">أرسل التقييم</button><p class="hint">لا تكتب معلومات طبية خاصة، فالتقييم يظهر للجميع.</p>`;
+}
+$("#revform").onsubmit = (e) => {
+  e.preventDefault(); const f = Object.fromEntries(new FormData(e.target)), er = $(".err", e.target);
+  er.textContent = !f.stars ? "اختر عدد النجوم أولًا." : !f.name.trim() ? "اكتب اسمك، أو اكتب الاسم الأول فقط." : f.text.trim().length < 5 ? "اكتب جملة عن تجربتك." : "";
+  if (er.textContent) return;
+  const id = Store.add("reviews", { stars: +f.stars, name: f.name.trim(), city: f.city.trim(), text: f.text.trim() });
+  if (!id) { er.textContent = "ما قدرنا نحفظ تقييمك. جرّب مرة ثانية أو أرسله على واتساب."; return; }
+  localStorage.setItem(MINE, JSON.stringify([id, ...mine()])); draw();
+  e.target.innerHTML = `<div class="done" tabindex="-1">${ic("check")}<h2>وصل تقييمك</h2><p>شكرًا ${esc(f.name.trim())}. تشوفه الآن في أول القائمة، ويظهر للجميع بعد موافقة العيادة.</p></div>`; $(".done").focus({ preventScroll: innerWidth > 900 });
+};
+$("#sort").onclick = (e) => { if (e.target.dataset.s) { sort = e.target.dataset.s; draw(); } };
+form(); draw(); if (location.hash === "#write") $("#write").scrollIntoView();
+</script></body></html>

@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex"><meta name="theme-color" content="#1A1E54">
+<title>المقالات | د. ظافر الشهري</title><link rel="icon" href="assets/logo.png"><link rel="stylesheet" href="style.css"></head>
+<body><div id="top"></div>
+<main>
+<div class="bar"><h1>المقالات</h1><div class="find"><label class="q"><svg class="ic" aria-hidden="true"><use href="assets/icons.svg#magnifying-glass"/></svg><input id="q" type="search" placeholder="ابحث: فيتامينات، حمل، قولون" aria-label="ابحث في المقالات"></label><div class="chips" id="chips"></div></div></div>
+<div class="list" id="list" aria-live="polite"></div>
+</main><div id="foot"></div>
+<script src="content.js"></script><script src="store.js"></script><script src="shared.js"></script>
+<script>
+let cat = "all"; const all = Store.articles();
+const plain = (s) => s.replace(/[\u064B-\u0652]/g, "").replace(/[أإآ]/g, "ا").replace(/ة/g, "ه").replace(/ى/g, "ي").toLowerCase();
+$("#chips").innerHTML = [["all", "الكل"], ...Object.entries(SITE.cats)].map(([k, t]) => `<button data-c="${k}">${t}</button>`).join("");
+function draw() {
+  const q = plain($("#q").value.trim());
+  const r = all.filter((a) => (cat === "all" || a.cat === cat) && (!q || plain([a.title, a.short, ...a.body.flat()].join(" ")).includes(q)));
+  $$("#chips button").forEach((b) => b.setAttribute("aria-pressed", b.dataset.c === cat));
+  $("#list").innerHTML = r.length ? r.map((a) => `<a class="card" href="article.html#${encodeURIComponent(a.id)}">${cover(a)}<span><b>${esc(a.title)}</b><p>${esc(a.short)}</p></span><small>${mins(a)}</small></a>`).join("")
+    : `<div class="empty"><h2>ما لقينا مقال بهذا البحث</h2><p>جرّب كلمة أقصر، أو اسأل العيادة مباشرة.</p><a class="btn navy" target="_blank" rel="noopener" href="${wa("السلام عليكم، عندي سؤال")}">${ic("whatsapp-logo")}اسأل على واتساب</a></div>`;
+}
+const fromHash = () => { const h = location.hash.slice(1); cat = SITE.cats[h] ? h : "all"; draw(); };
+$("#chips").onclick = (e) => { const c = e.target.dataset.c; if (c) { history.replaceState(null, "", c === "all" ? location.pathname : "#" + c); cat = c; draw(); } };
+$("#q").oninput = draw; addEventListener("hashchange", fromHash); fromHash();
+</script></body></html>
